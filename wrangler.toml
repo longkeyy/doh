@@ -5,11 +5,21 @@ account_id = "4248b53b6935bc286d1c986a32034ddf"
 compatibility_date = "2026-04-09"
 
 [vars]
-CN_UPSTREAMS = "[\"https://dns.alidns.com/dns-query\",\"https://cloudflare-dns.com/dns-query\"]"
-GLOBAL_UPSTREAMS = "[\"https://cloudflare-dns.com/dns-query\",\"https://dns.google/dns-query\"]"
-CN_LIST = "[\"baidu.com\",\"qq.com\",\"sina.com\",\"weibo.com\",\"taobao.com\",\"tmall.com\",\"jd.com\",\"alipay.com\",\"aliyun.com\",\"tencent.com\",\"163.com\",\"126.com\",\"bilibili.com\",\"zhihu.com\",\"douyin.com\",\"bytedance.com\"]"
-UPSTREAM_TIMEOUT_MS = "5000"
+DEFAULT_CN_UPSTREAMS = "[\"https://dns.alidns.com/dns-query\",\"https://cloudflare-dns.com/dns-query\"]"
+DEFAULT_GLOBAL_UPSTREAMS = "[\"https://cloudflare-dns.com/dns-query\",\"https://dns.google/dns-query\"]"
+DEFAULT_CN_LIST = "[\"baidu.com\",\"qq.com\",\"sina.com\",\"weibo.com\",\"taobao.com\",\"tmall.com\",\"jd.com\",\"alipay.com\",\"aliyun.com\",\"tencent.com\",\"163.com\",\"126.com\",\"bilibili.com\",\"zhihu.com\",\"douyin.com\",\"bytedance.com\"]"
+DEFAULT_UPSTREAM_TIMEOUT_MS = "5000"
+CONFIG_CACHE_TTL_SECONDS = "300"
+ADMIN_USERNAME = "admin"
 
-[observability]
-enabled = true
-head_sampling_rate = 1
+[[kv_namespaces]]
+binding = "DOH_CONFIG"
+id = "d5a885258c644fcb992e8e593e6183d5"
+
+[[durable_objects.bindings]]
+name = "DOH_STATS"
+class_name = "DohStats"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DohStats"]
